@@ -175,6 +175,7 @@ export const portfolioProjects: Project[] = [
     id: 'anondoubt',
     title: 'Anondoubt',
     subtitle: 'Anonymous Q&A Platform & Authentication Project',
+    link: 'https://github.com/workwithme2003-cmyk/Anondoubt',
     description:
       'An anonymous Q&A and doubt-resolution platform enabling secure peer discussions while preserving user privacy and access control.',
     category: 'web',
@@ -199,6 +200,7 @@ export const portfolioProjects: Project[] = [
     id: 'crud-management',
     title: 'CRUD Management System',
     subtitle: 'Secure Database Application Project',
+    link: 'https://github.com/workwithme2003-cmyk/CRUD-Management-System',
     description:
       'A structured relational database application supporting reliable create, read, update, and delete workflows with strict validation and safe SQL queries.',
     category: 'database',
@@ -223,6 +225,7 @@ export const portfolioProjects: Project[] = [
     id: 'data-analytics-segmentation',
     title: 'Data Analytics & Customer Segmentation',
     subtitle: 'Python & Anomaly Analysis Project',
+    link: 'https://github.com/workwithme2003-cmyk/codsoft_tasks',
     description:
       'End-to-end sales auditing, K-Means customer segmentation, product-pricing scraping, and interactive visual reporting pipeline.',
     category: 'data',

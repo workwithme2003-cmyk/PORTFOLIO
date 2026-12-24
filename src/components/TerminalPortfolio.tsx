@@ -189,7 +189,7 @@ export default function TerminalPortfolio({
   }, []);
 
   const copyText = (text: string, key: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
+    navigator.clipboard?.writeText(text).catch(() => { });
     setCopiedKey(key);
     if (isAudioActive) retroAudio.playBeep(820, 0.06);
     window.setTimeout(() => {
@@ -369,13 +369,25 @@ export default function TerminalPortfolio({
                 [{idx + 1}] {p.title}
               </p>
               <p className="text-stone-600 text-[11px]">{p.subtitle}</p>
-              <button
-                type="button"
-                onClick={() => simulateProjectExecution(p.id)}
-                className={`${colors.textColor} text-[10px] font-bold underline cursor-pointer`}
-              >
-                Trace pipeline simulation →
-              </button>
+              <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => simulateProjectExecution(p.id)}
+                  className={`${colors.textColor} text-[10px] font-bold underline cursor-pointer`}
+                >
+                  Trace pipeline →
+                </button>
+                {p.link && (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-stone-700 hover:text-stone-950 text-[10px] font-bold underline inline-flex items-center gap-1"
+                  >
+                    GitHub Repo <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -639,15 +651,14 @@ export default function TerminalPortfolio({
                   setTheme(t);
                   if (isAudioActive) retroAudio.playBeep(650, 0.05);
                 }}
-                className={`w-4 h-4 rounded-full border-2 border-stone-800 cursor-pointer transition-transform ${
-                  t === 'classic-green'
-                    ? 'bg-[#234a31]'
-                    : t === 'amber-glow'
-                      ? 'bg-[#8c3619]'
-                      : t === 'cyber-cyan'
-                        ? 'bg-[#1b366a]'
-                        : 'bg-[#242322]'
-                } ${theme === t ? 'scale-120 ring-2 ring-stone-800/30' : 'opacity-45 hover:opacity-100'}`}
+                className={`w-4 h-4 rounded-full border-2 border-stone-800 cursor-pointer transition-transform ${t === 'classic-green'
+                  ? 'bg-[#234a31]'
+                  : t === 'amber-glow'
+                    ? 'bg-[#8c3619]'
+                    : t === 'cyber-cyan'
+                      ? 'bg-[#1b366a]'
+                      : 'bg-[#242322]'
+                  } ${theme === t ? 'scale-120 ring-2 ring-stone-800/30' : 'opacity-45 hover:opacity-100'}`}
                 title={t.replace('-', ' ')}
               />
             ))}
@@ -787,16 +798,14 @@ export default function TerminalPortfolio({
               {portfolioEducationList.map((edu, index) => (
                 <InteractiveCard
                   key={edu.degree}
-                  className={`border-2 border-stone-800 bg-[#faf8f5] rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] ${
-                    index === 0 ? 'p-6' : 'p-4 sm:p-5'
-                  }`}
+                  className={`border-2 border-stone-800 bg-[#faf8f5] rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] ${index === 0 ? 'p-6' : 'p-4 sm:p-5'
+                    }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                     <div>
                       <h3
-                        className={`font-sans-grotesk font-bold text-stone-900 ${
-                          index === 0 ? 'text-lg sm:text-xl' : 'text-base'
-                        }`}
+                        className={`font-sans-grotesk font-bold text-stone-900 ${index === 0 ? 'text-lg sm:text-xl' : 'text-base'
+                          }`}
                       >
                         {edu.degree}
                       </h3>
@@ -1060,11 +1069,10 @@ export default function TerminalPortfolio({
                     key={tab.key}
                     type="button"
                     onClick={() => setProjectFilter(tab.key)}
-                    className={`cursor-pointer px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors ${
-                      projectFilter === tab.key
-                        ? `border-stone-900 ${styleSet.accentBg} text-white`
-                        : 'border-stone-300 bg-[#faf8f5] text-stone-700 hover:bg-stone-100'
-                    }`}
+                    className={`cursor-pointer px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors ${projectFilter === tab.key
+                      ? `border-stone-900 ${styleSet.accentBg} text-white`
+                      : 'border-stone-300 bg-[#faf8f5] text-stone-700 hover:bg-stone-100'
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -1126,15 +1134,31 @@ export default function TerminalPortfolio({
 
                   <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <span className="text-[11px] text-stone-500 font-mono flex items-center gap-1.5">
-                      <Code2 className="w-3.5 h-3.5" /> Interactive workflow simulation
+                      <Code2 className="w-3.5 h-3.5" /> Source &amp; interactive workflow
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => simulateProjectExecution(project.id)}
-                      className={`cursor-pointer px-4 py-2 rounded-lg text-xs font-mono font-bold border-2 border-stone-800 inline-flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-white hover:bg-stone-50 ${styleSet.textColor}`}
-                    >
-                      <Sparkles className="w-3.5 h-3.5" /> TRACE PIPELINE
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            if (isAudioActive) retroAudio.playBeep(880, 0.08);
+                          }}
+                          className="cursor-pointer px-4 py-2 rounded-lg text-xs font-mono font-bold border-2 border-stone-900 inline-flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-[#ffb703] hover:bg-[#ffb703]/90 text-stone-900"
+                        >
+                          <FolderGit2 className="w-3.5 h-3.5" /> VIEW REPO
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => simulateProjectExecution(project.id)}
+                        className={`cursor-pointer px-4 py-2 rounded-lg text-xs font-mono font-bold border-2 border-stone-800 inline-flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-white hover:bg-stone-50 ${styleSet.textColor}`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" /> TRACE PIPELINE
+                      </button>
+                    </div>
                   </div>
 
                   {runningProjectCode === project.id && activeProjectAnalysis && (
