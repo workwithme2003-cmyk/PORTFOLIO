@@ -18,9 +18,9 @@ Interactive retro-CRT + blueprint portfolio built with **React 19**, **TypeScrip
   - **AI Intern** — FlyRank AI
   - **Data Analytics Intern** — CodSoft (Remote)
 - **Featured Projects**:
-  - **Anondoubt** — Anonymous Q&A Platform & Authentication Project
-  - **CRUD Management System** — Secure Database Application Project
-  - **Data Analytics & Customer Segmentation** — Python & Anomaly Analysis Project
+  - **[Anondoubt](https://github.com/workwithme2003-cmyk/Anondoubt)** — Anonymous Q&A Platform & Authentication Project
+  - **[CRUD Management System](https://github.com/workwithme2003-cmyk/CRUD-Management-System)** — Secure Database Application Project
+  - **[Data Analytics & Customer Segmentation](https://github.com/workwithme2003-cmyk/codsoft_tasks)** — Python & Anomaly Analysis Project
 - **Certifications**: Oracle Database Fundamentals, Google Foundations of Data Science, IBM Exploratory Data Analysis for ML, CodSoft Data Analytics Internship, Infosys Springboard HTML5.
 
 ## Contact

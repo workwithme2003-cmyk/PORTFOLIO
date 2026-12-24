@@ -405,6 +405,16 @@ export default function TerminalPortfolio({
                 • {d}
               </p>
             ))}
+            {p.link && (
+              <a
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${colors.textColor} text-[10px] font-bold underline inline-flex items-center gap-1 pt-1`}
+              >
+                Open GitHub Repo <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+            )}
           </div>
         );
       } else {
