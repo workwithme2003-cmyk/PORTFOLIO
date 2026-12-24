@@ -201,6 +201,7 @@ export const portfolioProjects: Project[] = [
     title: 'CRUD Management System',
     subtitle: 'Secure Database Application Project',
     link: 'https://github.com/workwithme2003-cmyk/CRUD-Management-System',
+    liveUrl: 'https://workwithme2003-cmyk.github.io/CRUD-Management-System/',
     description:
       'A structured relational database application supporting reliable create, read, update, and delete workflows with strict validation and safe SQL queries.',
     category: 'database',

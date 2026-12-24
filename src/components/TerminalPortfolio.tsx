@@ -1147,6 +1147,19 @@ export default function TerminalPortfolio({
                       <Code2 className="w-3.5 h-3.5" /> Source &amp; interactive workflow
                     </span>
                     <div className="flex flex-wrap items-center gap-2.5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            if (isAudioActive) retroAudio.playBeep(920, 0.08);
+                          }}
+                          className={`cursor-pointer px-4 py-2 rounded-lg text-xs font-mono font-bold border-2 border-stone-900 inline-flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all text-white ${styleSet.accentBg}`}
+                        >
+                          LIVE DEMO <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                       {project.link && (
                         <a
                           href={project.link}

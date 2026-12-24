@@ -60,6 +60,7 @@ export interface Project {
   categoryLabel: string;
   simulationLogs: string[];
   link?: string;
+  liveUrl?: string;
 }
 
 export interface Certification {
